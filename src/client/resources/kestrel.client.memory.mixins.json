@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "kestrelmod.client.mixin.memory",
+	"plugin": "kestrelmod.memory.MemoryMixinPlugin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CubeDefinitionMixin",
+		"CubeDeformationAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

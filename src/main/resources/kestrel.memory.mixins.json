@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "kestrelmod.mixin.memory",
+	"plugin": "kestrelmod.memory.MemoryMixinPlugin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"BlockMixin",
+		"BlockStateBaseMixin",
+		"BlockStateCacheMixin",
+		"ThreadingDetectorMixin",
+		"VoxelShapeMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

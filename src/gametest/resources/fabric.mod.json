@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "kestrel-test",
+	"version": "1.0.0",
+	"name": "Kestrel tests",
+	"environment": "*",
+	"mixins": [
+		"kestrel-test.mixins.json"
+	],
+	"entrypoints": {
+		"fabric-gametest": [
+			"kestrelmod.test.logic.CollisionFuzz",
+			"kestrelmod.test.logic.RedstoneFuzz",
+			"kestrelmod.test.logic.Parity"
+		],
+		"fabric-client-gametest": [
+			"kestrelmod.test.KestrelClientTest"
+		]
+	}
+}

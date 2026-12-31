@@ -1,0 +1,25 @@
+{
+	"required": true,
+	"package": "kestrelmod.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"BlockEntityRenderDispatcherMixin",
+		"CullStateMixin",
+		"EntityRenderDispatcherMixin",
+		"FramerateLimitTrackerMixin",
+		"hud.DebugFactMixin",
+		"hud.DebugGroupContentsMixin",
+		"hud.DebugScreenOverlayMixin",
+		"hud.FontMixin",
+		"hud.FontSetMixin",
+		"hud.GlyphRenderStateMixin",
+		"hud.GuiGraphicsExtractorMixin",
+		"hud.GuiLayerMixin",
+		"hud.GuiRendererMixin",
+		"hud.GuiRenderStateMixin",
+		"hud.GuiTextRenderStateMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "kestrelmod.test.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"RandomSupportMixin"
+	],
+	"client": [
+		"GuiRendererTimerMixin",
+		"GuiTimerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

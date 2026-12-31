@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "kestrelmod.mixin.redstone",
+	"plugin": "kestrelmod.redstone.RedstoneMixinPlugin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"DefaultRedstoneWireEvaluatorMixin",
+		"RedstoneWireBlockMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"package": "kestrelmod.mixin.collision",
+	"plugin": "kestrelmod.collision.CollisionMixinPlugin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"BlockCollisionsMixin",
+		"ClassInstanceMultiMapMixin",
+		"EntitySectionMixin",
+		"EntitySectionStorageMixin",
+		"LevelEntityGetterAdapterAccessor",
+		"LevelMixin",
+		"PalettedContainerMixin",
+		"VoxelShapeMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

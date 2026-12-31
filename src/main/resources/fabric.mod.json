@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "kestrel",
+	"version": "${version}",
+	"name": "Kestrel",
+	"description": "One performance mod instead of many. Skips drawing hidden mobs and blocks, merges XP orbs and saves power in the background. Works best alongside Sodium.",
+	"authors": [
+		"ghxz"
+	],
+	"license": "MIT",
+	"icon": "assets/kestrel/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"kestrelmod.Kestrel"
+		]
+	},
+	"accessWidener": "kestrel.accesswidener",
+	"mixins": [
+		"kestrel.mixins.json",
+		"kestrel.memory.mixins.json",
+		"kestrel.collision.mixins.json",
+		"kestrel.redstone.mixins.json",
+		{
+			"config": "kestrel.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "kestrel.client.memory.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25"
+	},
+	"suggests": {
+		"sodium": "*"
+	}
+}
