@@ -3,6 +3,7 @@ package kestrelmod.test.logic;
 import java.lang.reflect.Field;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -13,12 +14,15 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.FullChunkStatus;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ai.village.poi.PoiManager;
+import net.minecraft.world.entity.ai.village.poi.PoiRecord;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -29,6 +33,7 @@ import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.pathfinder.PathTypeCache;
 import net.minecraft.world.level.storage.ServerLevelData;
 import net.minecraft.world.phys.Vec3;
 
@@ -62,7 +67,7 @@ public final class Parity {
 		String only = System.getenv("KESTREL_SCENE");
 		if ("logic-profile".equals(System.getenv("KESTREL_BENCH"))) {
 			for (Scene scene : Scene.all()) {
-				if (only != null && !only.equals(scene.name())) continue;
+				if (only != null && !List.of(only.split(",")).contains(scene.name())) continue;
 				play(level, scene, Mode.KESTREL); // Warm up.
 				LogicProfile.run(scene.name(), () -> play(level, scene, Mode.KESTREL).nanos / scene.ticks() / 1000);
 			}
@@ -77,7 +82,7 @@ public final class Parity {
 		}
 
 		for (Scene scene : Scene.all()) {
-			if (only != null && !only.equals(scene.name())) continue;
+			if (only != null && !List.of(only.split(",")).contains(scene.name())) continue;
 			Recording vanilla;
 			try {
 				vanilla = play(level, scene, Mode.VANILLA);
@@ -128,7 +133,10 @@ public final class Parity {
 		boolean fastCollisions = Kestrel.CONFIG.fastCollisions;
 		boolean fastRedstone = Kestrel.CONFIG.fastRedstone;
 		boolean fastExplosions = Kestrel.CONFIG.fastExplosions;
-		Kestrel.CONFIG.fastCollisions = Kestrel.CONFIG.fastRedstone = Kestrel.CONFIG.fastExplosions = mode == Mode.KESTREL;
+		boolean fastMobAi = Kestrel.CONFIG.fastMobAi;
+		Kestrel.CONFIG.fastCollisions = Kestrel.CONFIG.fastRedstone = Kestrel.CONFIG.fastExplosions = Kestrel.CONFIG.fastMobAi = mode == Mode.KESTREL;
+		// Benchmarks one feature on its own, with all others on in both cases.
+		if ("fastMobAi".equals(System.getenv("KESTREL_BENCH_ONLY"))) Kestrel.CONFIG.fastCollisions = Kestrel.CONFIG.fastRedstone = Kestrel.CONFIG.fastExplosions = true;
 		FixedSeeds.start(scene.name().hashCode());
 		try {
 			reset(level);
@@ -156,6 +164,7 @@ public final class Parity {
 			Kestrel.CONFIG.fastCollisions = fastCollisions;
 			Kestrel.CONFIG.fastRedstone = fastRedstone;
 			Kestrel.CONFIG.fastExplosions = fastExplosions;
+			Kestrel.CONFIG.fastMobAi = fastMobAi;
 		}
 	}
 
@@ -214,6 +223,17 @@ public final class Parity {
 
 		((ServerLevelData) level.getLevelData()).setGameTime(START_TIME);
 		level.getRandom().setSeed(42);
+		// Beds and workstations that vanilla still remembers although the blocks are gone, and how mobs could walk before.
+		PoiManager poi = level.getPoiManager();
+		List<BlockPos> left = poi.getInSquare(type -> true, ORIGIN.offset(24, 0, 24), 64, PoiManager.Occupancy.ANY).map(PoiRecord::getPos).toList();
+		left.forEach(poi::remove);
+		// Vanilla can still report a village nearby after its last bed is gone.
+		SectionPos center = SectionPos.of(ORIGIN.offset(24, 1, 24));
+		poi.sectionsToVillage(center);
+		Object distances = get(PoiManager.class, poi, "distanceTracker");
+		((Map<?, ?>) get(distances.getClass(), distances, "levels")).clear();
+		if (level.sectionsToVillage(center) != 7) throw new AssertionError("still close to a village");
+		Arrays.fill((Object[]) get(PathTypeCache.class, level.getPathTypeCache(), "pathTypes"), null);
 		((Map<?, ?>) get(RedstoneTorchBlock.class, null, "RECENT_TOGGLES")).clear(); // Or torches burn out earlier on the next run.
 		// Each loot table continues its own random sequence. Start them over, independent of the world seed.
 		level.getServer().getRandomSequences().setSeedDefaults(42, false, true);

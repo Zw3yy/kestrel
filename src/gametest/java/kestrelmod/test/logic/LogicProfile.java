@@ -35,7 +35,7 @@ final class LogicProfile {
 	}
 
 	private static void report(String name, long micros, Path file) throws IOException {
-		Map<String, Integer> self = new HashMap<>(), inclusive = new HashMap<>();
+		Map<String, Integer> self = new HashMap<>(), inclusive = new HashMap<>(), chunkCallers = new HashMap<>();
 		int total = 0;
 		for (var event : RecordingFile.readAllEvents(file)) {
 			if (!event.getEventType().getName().equals("jdk.ExecutionSample") || event.getStackTrace() == null) continue;
@@ -48,12 +48,23 @@ final class LogicProfile {
 			for (int i = 0; i < end; i++) {
 				String method = name(frames.get(i));
 				if (i == 0) self.merge(method, 1, Integer::sum);
+				// Who asks for chunks: the first few callers above the lookup itself.
+				if (method.equals("ServerChunkCache.getChunk") && !seen.contains(method)) {
+					StringBuilder callers = new StringBuilder();
+					for (int k = i + 1, shown = 0; k < end && shown < 4; k++) {
+						String caller = name(frames.get(k));
+						if (caller.startsWith("Level") || caller.startsWith("ServerLevel") || caller.contains("ambda")) continue;
+						callers.append(shown++ == 0 ? "" : " < ").append(caller);
+					}
+					chunkCallers.merge(callers.toString(), 1, Integer::sum);
+				}
 				if (seen.add(method)) inclusive.merge(method, 1, Integer::sum);
 			}
 		}
 		Kestrel.LOGGER.info("[PROFILE] {}: {} us/tick, {} samples", name, micros, total);
-		Kestrel.LOGGER.info("[PROFILE]   self: {}", top(self, total, 14));
-		Kestrel.LOGGER.info("[PROFILE]   inclusive: {}", top(inclusive, total, 45));
+		Kestrel.LOGGER.info("[PROFILE]   self: {}", top(self, total, 40));
+		Kestrel.LOGGER.info("[PROFILE]   chunk lookups by: {}", top(chunkCallers, total, 25).replace(", ", "\n      "));
+		Kestrel.LOGGER.info("[PROFILE]   inclusive: {}", top(inclusive, total, 150));
 	}
 
 	private static String name(RecordedFrame frame) {

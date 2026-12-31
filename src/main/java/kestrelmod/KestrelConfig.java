@@ -23,6 +23,8 @@ public final class KestrelConfig {
 	public volatile boolean fastRedstone = true;
 	/** Look up every block only once per explosion. Destroys the same blocks and does the same damage. */
 	public volatile boolean fastExplosions = true;
+	/** Less repeated work when mobs look for paths, beds and workstations. They make the same decisions. */
+	public volatile boolean fastMobAi = true;
 	/** FPS cap while the window is visible but not focused. 0 turns it off. */
 	public volatile int unfocusedFps = 30;
 
@@ -46,6 +48,7 @@ public final class KestrelConfig {
 		config.fastCollisions = readBoolean(properties, "fastCollisions", config.fastCollisions);
 		config.fastRedstone = readBoolean(properties, "fastRedstone", config.fastRedstone);
 		config.fastExplosions = readBoolean(properties, "fastExplosions", config.fastExplosions);
+		config.fastMobAi = readBoolean(properties, "fastMobAi", config.fastMobAi);
 		config.unfocusedFps = readFps(properties, "unfocusedFps", config.unfocusedFps);
 
 		if (!Files.exists(file)) config.save(file);
@@ -64,6 +67,7 @@ public final class KestrelConfig {
 		properties.setProperty("fastCollisions", Boolean.toString(fastCollisions));
 		properties.setProperty("fastRedstone", Boolean.toString(fastRedstone));
 		properties.setProperty("fastExplosions", Boolean.toString(fastExplosions));
+		properties.setProperty("fastMobAi", Boolean.toString(fastMobAi));
 		properties.setProperty("unfocusedFps", Integer.toString(unfocusedFps));
 
 		try {

@@ -3,7 +3,9 @@
 	"package": "kestrelmod.test.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"RandomSupportMixin"
+		"HolderReferenceMixin",
+		"RandomSupportMixin",
+		"UnseededShuffleMixin"
 	],
 	"client": [
 		"GuiRendererTimerMixin",

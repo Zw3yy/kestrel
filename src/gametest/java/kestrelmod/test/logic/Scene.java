@@ -10,7 +10,7 @@ record Scene(String name, int ticks, List<String> commands, List<String> mustHap
 	static final int SIZE = 48;
 
 	static List<Scene> all() {
-		return List.of(redstone(), wires(), hoppers(), mobs(), crowd(), solids(), chaos(), blasts(), plants());
+		return List.of(redstone(), wires(), hoppers(), mobs(), village("village", 2000), village("bedtime", 13000), crowd(), solids(), chaos(), blasts(), plants());
 	}
 
 	private static Scene redstone() {
@@ -172,6 +172,35 @@ record Scene(String name, int ticks, List<String> commands, List<String> mustHap
 			c.add("summon " + types[i % 16] + " ~" + (4.5 + i * 7 % 40) + " ~1 ~" + (4.5 + i * 11 % 41) + " {PersistenceRequired:1b,Rotation:[" + i * 37 % 360 + "f,0f]}");
 		}
 		return new Scene("mobs", 500, c.list, List.of("entity zombie", "entity villager", "entity skeleton", "entity iron_golem"));
+	}
+
+	/** Villagers looking for work, or for a bed. */
+	private static Scene village(String name, int time) {
+		Commands c = new Commands();
+		c.add("time set " + time);
+		String[] work = {"composter", "lectern", "smithing_table", "loom", "barrel", "cartography_table", "blast_furnace", "stonecutter"};
+		for (int i = 0; i < 16; i++) {
+			int x = 4 + i % 4 * 11, z = 4 + i / 4 * 11;
+			// A small house with a door, a bed and a workstation.
+			c.add("fill ~" + x + " ~1 ~" + z + " ~" + (x + 5) + " ~3 ~" + (z + 5) + " oak_planks hollow");
+			c.add("fill ~" + (x + 1) + " ~1 ~" + (z + 1) + " ~" + (x + 4) + " ~2 ~" + (z + 4) + " air");
+			c.add("setblock ~" + (x + 2) + " ~1 ~" + (z + 5) + " oak_door[half=lower,facing=north]");
+			c.add("setblock ~" + (x + 2) + " ~2 ~" + (z + 5) + " oak_door[half=upper,facing=north]");
+			c.add("setblock ~" + (x + 1) + " ~1 ~" + (z + 2) + " red_bed[part=foot,facing=north]");
+			c.add("setblock ~" + (x + 1) + " ~1 ~" + (z + 1) + " red_bed[part=head,facing=north]");
+			c.add("setblock ~" + (x + 4) + " ~1 ~" + (z + 1) + " " + work[i % 8]);
+		}
+		c.add("setblock ~21 ~1 ~21 bell");
+		c.add("fill ~10 ~0 ~20 ~13 ~0 ~26 farmland[moisture=7]");
+		c.add("fill ~10 ~1 ~20 ~13 ~1 ~26 wheat[age=7]");
+		c.add("setblock ~12 ~1 ~27 composter");
+		for (int i = 0; i < 24; i++) {
+			c.add("summon villager ~" + (i % 3 == 0 ? 11.5 : 2.5 + i * 11 % 43) + " ~1 ~" + (i % 3 == 0 ? 28.5 + i / 6 : 21.5 + i % 4) + " {PersistenceRequired:1b,Inventory:[{id:bread,count:12},{id:wheat_seeds,count:16}]"
+					+ (i % 3 == 0 ? ",Xp:1,VillagerData:{profession:farmer,level:1,type:plains}}" : "}"));
+		}
+		// Scares the villagers, so that they change what they do in the middle of a tick.
+		if (time < 12000) c.add("summon husk ~40.5 ~1 ~24.5 {PersistenceRequired:1b}");
+		return new Scene(name, 700, c.list, List.of("entity villager", "block oak_door", time < 12000 ? "block wheat" : "block red_bed"));
 	}
 
 	private static Scene crowd() {
