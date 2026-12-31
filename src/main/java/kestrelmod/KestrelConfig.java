@@ -21,6 +21,8 @@ public final class KestrelConfig {
 	public volatile boolean fastCollisions = true;
 	/** Work out the power of redstone wire faster. Changes neither the result nor the order of updates. */
 	public volatile boolean fastRedstone = true;
+	/** Look up every block only once per explosion. Destroys the same blocks and does the same damage. */
+	public volatile boolean fastExplosions = true;
 	/** FPS cap while the window is visible but not focused. 0 turns it off. */
 	public volatile int unfocusedFps = 30;
 
@@ -43,6 +45,7 @@ public final class KestrelConfig {
 		config.reduceMemory = readBoolean(properties, "reduceMemory", config.reduceMemory);
 		config.fastCollisions = readBoolean(properties, "fastCollisions", config.fastCollisions);
 		config.fastRedstone = readBoolean(properties, "fastRedstone", config.fastRedstone);
+		config.fastExplosions = readBoolean(properties, "fastExplosions", config.fastExplosions);
 		config.unfocusedFps = readFps(properties, "unfocusedFps", config.unfocusedFps);
 
 		if (!Files.exists(file)) config.save(file);
@@ -60,6 +63,7 @@ public final class KestrelConfig {
 		properties.setProperty("reduceMemory", Boolean.toString(reduceMemory));
 		properties.setProperty("fastCollisions", Boolean.toString(fastCollisions));
 		properties.setProperty("fastRedstone", Boolean.toString(fastRedstone));
+		properties.setProperty("fastExplosions", Boolean.toString(fastExplosions));
 		properties.setProperty("unfocusedFps", Integer.toString(unfocusedFps));
 
 		try {

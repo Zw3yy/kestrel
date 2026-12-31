@@ -10,7 +10,7 @@ record Scene(String name, int ticks, List<String> commands, List<String> mustHap
 	static final int SIZE = 48;
 
 	static List<Scene> all() {
-		return List.of(redstone(), wires(), hoppers(), mobs(), crowd(), solids(), chaos(), plants());
+		return List.of(redstone(), wires(), hoppers(), mobs(), crowd(), solids(), chaos(), blasts(), plants());
 	}
 
 	private static Scene redstone() {
@@ -240,6 +240,33 @@ record Scene(String name, int ticks, List<String> commands, List<String> mustHap
 		c.add("summon creeper ~22.5 ~1 ~36.5 {ignited:1b,powered:1b}");
 		c.add("fill ~18 ~1 ~34 ~26 ~2 ~34 glass");
 		return new Scene("chaos", 300, c.list, List.of("entity tnt", "entity falling_block", "block water", "block lava", "block sand", "entity item"));
+	}
+
+	/** Every kind of explosion, among mobs and mixed blocks, with drops. */
+	private static Scene blasts() {
+		Commands c = new Commands();
+		String[] blocks = {"stone", "dirt", "oak_planks", "obsidian", "glass", "sandstone", "bookshelf", "iron_block"};
+		for (int i = 0; i < 36; i++) {
+			int x = 4 + i % 6 * 7, z = 4 + i / 6 * 7;
+			c.add("fill ~" + x + " ~1 ~" + z + " ~" + (x + 3) + " ~" + (1 + i % 4) + " ~" + (z + 2) + " " + blocks[i * 5 % 8]);
+		}
+		c.add("fill ~20 ~1 ~8 ~24 ~1 ~10 water");
+		c.add("setblock ~12 ~1 ~16 chest{Items:[{Slot:0b,id:diamond,count:20},{Slot:1b,id:stone,count:64}]}");
+		c.add("fill ~30 ~1 ~30 ~36 ~1 ~30 rail");
+		String[] mobs = {"cow", "zombie", "sheep", "villager", "chicken", "armor_stand", "pig", "iron_golem"};
+		for (int i = 0; i < 40; i++) c.add("summon " + mobs[i % 8] + " ~" + (3.5 + i * 11 % 41) + " ~6 ~" + (3.5 + i * 17 % 41) + " {PersistenceRequired:1b}");
+		for (int i = 0; i < 40; i++) c.add("summon tnt ~" + (5.5 + i * 13 % 37) + " ~" + (6 + i % 3) + " ~" + (5.5 + i * 7 % 37) + " {fuse:" + (20 + i * 5) + "}");
+		for (int i = 0; i < 6; i++) {
+			c.add("summon creeper ~" + (8.5 + i * 6) + " ~6 ~" + (38.5 - i * 5) + " {ignited:1b,Fuse:" + (30 + i * 15) + "s,powered:" + i % 2 + "b}");
+			c.add("summon wither_skull ~" + (10.3 + i * 5) + " ~12 ~" + (9.7 + i * 5) + " {dangerous:" + i % 2 + "b,Motion:[0.05d,-0.4d,0.02d],acceleration_power:0.05d}");
+			c.add("summon fireball ~" + (7.3 + i * 6) + " ~14 ~" + (30.2 - i * 3) + " {ExplosionPower:" + (1 + i % 3) + "b,Motion:[0.02d,-0.4d,0.05d],acceleration_power:0.05d}");
+			c.add("summon wind_charge ~" + (9.3 + i * 5) + " ~10 ~" + (20.2 + i * 2) + " {Motion:[0d,-0.3d,0d]}");
+		}
+		c.add("summon tnt_minecart ~31.5 ~1.1 ~30.5 {fuse:90}");
+		c.add("summon tnt_minecart ~34.5 ~1.1 ~30.5 {fuse:140}");
+		c.add("summon end_crystal ~24.5 ~8 ~24.5");
+		c.add("summon arrow ~24.5 ~14 ~24.5 {Motion:[0d,-1d,0d]}");
+		return new Scene("blasts", 260, c.list, List.of("block air", "block fire", "entity item", "entity tnt", "entity creeper", "entity wither_skull", "entity fireball", "entity wind_charge", "entity tnt_minecart", "entity end_crystal"));
 	}
 
 	private static Scene plants() {

@@ -21,6 +21,7 @@
 		"kestrel.memory.mixins.json",
 		"kestrel.collision.mixins.json",
 		"kestrel.redstone.mixins.json",
+		"kestrel.explosion.mixins.json",
 		{
 			"config": "kestrel.client.mixins.json",
 			"environment": "client"

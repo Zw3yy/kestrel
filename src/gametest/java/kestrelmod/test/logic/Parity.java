@@ -127,7 +127,8 @@ public final class Parity {
 		Kestrel.CONFIG.mergeXpOrbs = false; // Changes behaviour on purpose.
 		boolean fastCollisions = Kestrel.CONFIG.fastCollisions;
 		boolean fastRedstone = Kestrel.CONFIG.fastRedstone;
-		Kestrel.CONFIG.fastCollisions = Kestrel.CONFIG.fastRedstone = mode == Mode.KESTREL;
+		boolean fastExplosions = Kestrel.CONFIG.fastExplosions;
+		Kestrel.CONFIG.fastCollisions = Kestrel.CONFIG.fastRedstone = Kestrel.CONFIG.fastExplosions = mode == Mode.KESTREL;
 		FixedSeeds.start(scene.name().hashCode());
 		try {
 			reset(level);
@@ -154,6 +155,7 @@ public final class Parity {
 			Kestrel.CONFIG.mergeXpOrbs = mergeXpOrbs;
 			Kestrel.CONFIG.fastCollisions = fastCollisions;
 			Kestrel.CONFIG.fastRedstone = fastRedstone;
+			Kestrel.CONFIG.fastExplosions = fastExplosions;
 		}
 	}
 

@@ -8,6 +8,7 @@ One performance mod for Minecraft 26.4.1 (Fabric) instead of many. Works alone, 
 - Draws the HUD and text with less work, and refreshes F3 values 20 times per second
 - Finds entity collisions faster, with exactly the same results (left to Lithium if it is installed)
 - Works out redstone wire power faster, with the same results and update order (left to Lithium or Alternate Current if installed)
+- Calculates explosions faster, with the same destroyed blocks, drops and damage (left to Lithium if it is installed)
 - Uses less memory for block shapes, entity models and loaded chunks
 
 Settings are in `config/kestrel.properties`. Restart the game to apply changes.
@@ -16,7 +17,7 @@ Settings are in `config/kestrel.properties`. Restart the game to apply changes.
 
 `./gradlew build` creates the mod in `build/libs`. `./gradlew runClientGameTest` runs the in-game tests, add `-PwithSodium` to include Sodium.
 
-`./gradlew runGameTest runGameTestFullMemory` checks that game logic is unchanged, without opening a window. It plays eight scenes (redstone, climbing wires and torches, hoppers, mobs, a crowd, boats and odd blocks, explosions and fluids, plants) several times from the same start and compares every entity, block and container on every tick. The `[LOGIC]` fingerprints of both launches must match. To look into a difference, set `KESTREL_SCENE` to one scene and `KESTREL_FULL_DATA=1`, then compare the files in `build/run/*/logic`. Two more tests compare random collisions and random redstone with Kestrel on and off. `KESTREL_BENCH=logic` compares speed instead, and `KESTREL_BENCH=logic-profile` shows where the time goes.
+`./gradlew runGameTest runGameTestFullMemory` checks that game logic is unchanged, without opening a window. It plays nine scenes (redstone, climbing wires and torches, hoppers, mobs, a crowd, boats and odd blocks, TNT and fluids, all kinds of explosions, plants) several times from the same start and compares every entity, block and container on every tick. The `[LOGIC]` fingerprints of both launches must match. To look into a difference, set `KESTREL_SCENE` to one scene and `KESTREL_FULL_DATA=1`, then compare the files in `build/run/*/logic`. Three more tests compare random collisions, redstone and explosions with Kestrel on and off. `KESTREL_BENCH=logic` compares speed instead, and `KESTREL_BENCH=logic-profile` shows where the time goes.
 
 ## License
 
