@@ -40,6 +40,15 @@ fabricApi {
 }
 
 loom.runs {
+	// Real terrain instead of a flat world: KESTREL_TERRAIN=profile gradlew runTerrainTest
+	register('terrainTest') {
+		inherit named('gameTest').get()
+		runDir 'build/run/terrainTest'
+		vmArg '-Xmx3G'
+		vmArg '-XX:+UnlockDiagnosticVMOptions'
+		vmArg '-XX:+DebugNonSafepoints'
+	}
+	// After terrainTest, which needs more memory and copies the settings from before.
 	named('gameTest') {
 		vmArg '-Xmx1200M'
 	}

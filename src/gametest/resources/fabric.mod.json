@@ -13,7 +13,8 @@
 			"kestrelmod.test.logic.RedstoneFuzz",
 			"kestrelmod.test.logic.ExplosionFuzz",
 			"kestrelmod.test.logic.MobAiFuzz",
-			"kestrelmod.test.logic.Parity"
+			"kestrelmod.test.logic.Parity",
+			"kestrelmod.test.terrain.TerrainTest"
 		],
 		"fabric-client-gametest": [
 			"kestrelmod.test.KestrelClientTest"

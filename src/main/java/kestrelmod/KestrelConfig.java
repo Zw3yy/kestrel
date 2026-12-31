@@ -25,6 +25,8 @@ public final class KestrelConfig {
 	public volatile boolean fastExplosions = true;
 	/** Less repeated work when mobs look for paths, beds and workstations. They make the same decisions. */
 	public volatile boolean fastMobAi = true;
+	/** Less repeated work while new terrain is made. The terrain is the same. */
+	public volatile boolean fastTerrain = true;
 	/** FPS cap while the window is visible but not focused. 0 turns it off. */
 	public volatile int unfocusedFps = 30;
 
@@ -49,6 +51,7 @@ public final class KestrelConfig {
 		config.fastRedstone = readBoolean(properties, "fastRedstone", config.fastRedstone);
 		config.fastExplosions = readBoolean(properties, "fastExplosions", config.fastExplosions);
 		config.fastMobAi = readBoolean(properties, "fastMobAi", config.fastMobAi);
+		config.fastTerrain = readBoolean(properties, "fastTerrain", config.fastTerrain);
 		config.unfocusedFps = readFps(properties, "unfocusedFps", config.unfocusedFps);
 
 		if (!Files.exists(file)) config.save(file);
@@ -68,6 +71,7 @@ public final class KestrelConfig {
 		properties.setProperty("fastRedstone", Boolean.toString(fastRedstone));
 		properties.setProperty("fastExplosions", Boolean.toString(fastExplosions));
 		properties.setProperty("fastMobAi", Boolean.toString(fastMobAi));
+		properties.setProperty("fastTerrain", Boolean.toString(fastTerrain));
 		properties.setProperty("unfocusedFps", Integer.toString(unfocusedFps));
 
 		try {

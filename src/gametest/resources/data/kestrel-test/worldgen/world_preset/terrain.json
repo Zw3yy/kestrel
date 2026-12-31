@@ -1,0 +1,100 @@
+{
+	"dimensions": {
+		"minecraft:overworld": {
+			"type": "minecraft:overworld",
+			"generator": {
+				"type": "minecraft:noise",
+				"settings": "minecraft:overworld",
+				"biome_source": {
+					"type": "minecraft:multi_noise",
+					"preset": "minecraft:overworld"
+				}
+			}
+		},
+		"kestrel-test:overworld_vanilla": {
+			"type": "minecraft:overworld",
+			"generator": {
+				"type": "minecraft:noise",
+				"settings": "minecraft:overworld",
+				"biome_source": {
+					"type": "minecraft:multi_noise",
+					"preset": "minecraft:overworld"
+				}
+			}
+		},
+		"kestrel-test:overworld_vanilla_again": {
+			"type": "minecraft:overworld",
+			"generator": {
+				"type": "minecraft:noise",
+				"settings": "minecraft:overworld",
+				"biome_source": {
+					"type": "minecraft:multi_noise",
+					"preset": "minecraft:overworld"
+				}
+			}
+		},
+		"minecraft:the_nether": {
+			"type": "minecraft:the_nether",
+			"generator": {
+				"type": "minecraft:noise",
+				"settings": "minecraft:nether",
+				"biome_source": {
+					"type": "minecraft:multi_noise",
+					"preset": "minecraft:nether"
+				}
+			}
+		},
+		"kestrel-test:the_nether_vanilla": {
+			"type": "minecraft:the_nether",
+			"generator": {
+				"type": "minecraft:noise",
+				"settings": "minecraft:nether",
+				"biome_source": {
+					"type": "minecraft:multi_noise",
+					"preset": "minecraft:nether"
+				}
+			}
+		},
+		"kestrel-test:the_nether_vanilla_again": {
+			"type": "minecraft:the_nether",
+			"generator": {
+				"type": "minecraft:noise",
+				"settings": "minecraft:nether",
+				"biome_source": {
+					"type": "minecraft:multi_noise",
+					"preset": "minecraft:nether"
+				}
+			}
+		},
+		"minecraft:the_end": {
+			"type": "minecraft:the_end",
+			"generator": {
+				"type": "minecraft:noise",
+				"settings": "minecraft:end",
+				"biome_source": {
+					"type": "minecraft:the_end"
+				}
+			}
+		},
+		"kestrel-test:the_end_vanilla": {
+			"type": "minecraft:the_end",
+			"generator": {
+				"type": "minecraft:noise",
+				"settings": "minecraft:end",
+				"biome_source": {
+					"type": "minecraft:the_end"
+				}
+			}
+		},
+		"kestrel-test:the_end_vanilla_again": {
+			"type": "minecraft:the_end",
+			"generator": {
+				"type": "minecraft:noise",
+				"settings": "minecraft:end",
+				"biome_source": {
+					"type": "minecraft:the_end"
+				}
+			}
+		}
+	}
+}

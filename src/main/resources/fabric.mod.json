@@ -23,6 +23,7 @@
 		"kestrel.redstone.mixins.json",
 		"kestrel.explosion.mixins.json",
 		"kestrel.ai.mixins.json",
+		"kestrel.terrain.mixins.json",
 		{
 			"config": "kestrel.client.mixins.json",
 			"environment": "client"
