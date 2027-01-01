@@ -7,6 +7,11 @@
 	"authors": [
 		"ghxz"
 	],
+	"contact": {
+		"homepage": "https://zw3yy.github.io/kestrel/",
+		"sources": "https://github.com/Zw3yy/kestrel",
+		"issues": "https://github.com/Zw3yy/kestrel/issues"
+	},
 	"license": "MIT",
 	"icon": "assets/kestrel/icon.png",
 	"environment": "*",

@@ -16,6 +16,12 @@ One performance mod for Minecraft 26.4.1 (Fabric) instead of many. Works alone, 
 - Chunks reach the player sooner: new terrain no longer waits while saved regions are searched one chunk at a time, and more than 4 chunks can be on their way at once (left to C2ME if it is installed)
 - Uses less memory for block shapes, entity models and loaded chunks
 
+**[Website](https://zw3yy.github.io/kestrel/)** · **[Download](https://github.com/Zw3yy/kestrel/releases/latest)** · **[Report a problem](https://github.com/Zw3yy/kestrel/issues)**
+
+## Install
+
+Install [Fabric](https://fabricmc.net/use/installer/) for Minecraft 26.4.1, then put the Kestrel `.jar` in your `mods` folder. Fabric API is not needed. This is an early version, so back up worlds you care about.
+
 ## Settings
 
 With [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config) installed, open Mods, choose Kestrel and press the settings button. Both are optional. The page asks for a restart where one is needed, and shows which features are left to another installed mod.

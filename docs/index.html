@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel, one performance mod for Minecraft</title>
+<meta name="description" content="One performance mod instead of many, for Minecraft 26.4.1 with Fabric. More FPS, chunks sooner and less work for the game.">
+<meta property="og:title" content="Kestrel">
+<meta property="og:description" content="One performance mod instead of many, for Minecraft with Fabric.">
+<meta property="og:image" content="https://zw3yy.github.io/kestrel/banner.png">
+<meta name="theme-color" content="#E8A33D">
+<link rel="icon" href="icon.png">
+<style>
+:root {
+	--amber: #E8A33D; --ink: #1B1E28; --cream: #F6EAD2; --sand: #DDC6A0; --slate: #38536E; --rust: #9A3D22;
+	--side: max(1.25rem, calc((100vw - 68rem) / 2));
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 1.125rem/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--rust); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--slate); outline-offset: 3px; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -.02em; }
+h3 { font-size: 1.25rem; font-weight: 750; }
+p { margin: 0; max-width: 62ch; }
+section { padding: clamp(3rem, 8vw, 6rem) var(--side); }
+.pixel { image-rendering: pixelated; }
+
+.hero { background: var(--amber); padding: 0 var(--side) 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3.5rem; align-items: end; min-height: min(44rem, 92vh); }
+.hero .bird { width: 576px; height: 576px; max-width: none; }
+.hero .words { align-self: center; padding: 3rem 0; }
+.wordmark { width: 410px; height: 70px; }
+.hero h1 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 750; letter-spacing: -.015em; margin: 1.75rem 0 .75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin: 2rem 0 1.25rem; }
+.button { background: var(--ink); color: var(--cream); font-weight: 700; text-decoration: none; padding: .85rem 1.6rem;
+	clip-path: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)); }
+.button:hover { background: var(--slate); }
+.button:focus-visible { outline: none; background: var(--slate); text-decoration: underline; }
+.hero a:not(.button) { color: var(--ink); font-weight: 600; }
+.small { font-size: 1rem; }
+
+.look { display: grid; gap: 1.25rem; }
+.compare { position: relative; margin-top: 1rem; aspect-ratio: 16 / 9; overflow: hidden; --at: 62%; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.compare .over { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+.compare::after { content: ""; position: absolute; inset: 0 auto 0 var(--at); width: 8px; margin-left: -4px; background: var(--amber); pointer-events: none; }
+.compare .grip { position: absolute; left: var(--at); top: 50%; width: 48px; height: 48px; margin: -24px; background: var(--amber); color: var(--ink); display: grid; place-items: center; font-weight: 800; pointer-events: none; z-index: 1; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare:has(input:focus-visible) { outline: 3px solid var(--slate); outline-offset: 3px; }
+
+.does { border-top: 2px solid var(--ink); padding: 2rem 0; display: grid; grid-template-columns: 16rem 1fr; gap: 1rem 3rem; }
+.does:first-of-type { margin-top: 2.5rem; }
+.does ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; max-width: 62ch; }
+
+.dark { background: var(--ink); color: var(--cream); }
+.dark a { color: var(--amber); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 2rem 0 1rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .9rem 1.5rem .9rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent); vertical-align: top; }
+thead th { font-size: 1rem; font-weight: 600; }
+tbody th { font-weight: 500; }
+.dark td { white-space: nowrap; }
+.dark td:last-child { color: var(--amber); font-weight: 700; }
+
+.orbs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+figure { margin: 0; }
+figcaption { padding-top: .6rem; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 4rem; align-items: start; }
+ol { padding-left: 1.4rem; margin: 1.5rem 0 0; display: grid; gap: .8rem; max-width: 62ch; }
+ol li::marker { font-weight: 800; }
+.split p { margin-top: 1.5rem; }
+.note { margin-top: 1.25rem; }
+footer { background: var(--amber); padding: 2.5rem var(--side); display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
+footer a { color: var(--ink); font-weight: 600; }
+footer span { margin-right: auto; }
+
+@media (max-width: 70rem) { .hero .bird { width: 416px; height: 416px; } .hero { gap: 2.5rem; min-height: 0; } .wordmark { width: 328px; height: 56px; } }
+@media (max-width: 52rem) {
+	.hero { grid-template-columns: 1fr; padding: 0; gap: 0; }
+	.hero .words { order: -1; padding: 2.5rem 1.25rem 1.5rem; }
+	.hero .bird { width: 288px; height: 288px; }
+	.wordmark { width: 287px; height: 49px; }
+	.does, .split { grid-template-columns: 1fr; }
+	th, td { padding-right: 1rem; }
+}
+@media (max-width: 36rem) { .orbs { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="hero">
+	<img class="bird pixel" src="bird.png" width="576" height="576" alt="Pixel drawing of a kestrel's head">
+	<div class="words">
+		<img class="wordmark pixel" src="wordmark.png" width="410" height="70" alt="Kestrel">
+		<h1>One performance mod instead of many</h1>
+		<p>Kestrel makes Minecraft draw less, repeat less work and load chunks sooner. It runs on its own, and works best alongside Sodium.</p>
+		<div class="actions">
+			<a class="button" href="https://github.com/Zw3yy/kestrel/releases/latest">Download Kestrel</a>
+			<a href="https://github.com/Zw3yy/kestrel">Source code</a>
+		</div>
+		<p class="small">Minecraft 26.4.1 with Fabric. Fabric API is not needed.</p>
+	</div>
+</header>
+
+<main>
+<section class="look">
+	<h2>Look behind the wall</h2>
+	<p>Three hundred animals are standing back there. Kestrel does not draw them until you can see them. Drag to move the wall.</p>
+	<div class="compare">
+		<img src="behind-the-wall.webp" width="1600" height="900" alt="Three hundred cows, sheep, pigs and chickens in rows on grass">
+		<img class="over" src="wall.webp" width="1600" height="900" alt="The same place with a stone brick wall hiding all the animals">
+		<div class="grip" aria-hidden="true">&#x2194;</div>
+		<input type="range" min="0" max="100" value="62" aria-label="How much of the wall is shown">
+	</div>
+</section>
+
+<section style="padding-top:0">
+	<h2>What it does</h2>
+	<div class="does">
+		<h3>More FPS</h3>
+		<ul>
+			<li>Skips mobs, items and chests that are fully hidden behind solid blocks</li>
+			<li>Draws the HUD, menus and text with less work</li>
+			<li>Lowers the FPS while another window is in front</li>
+		</ul>
+	</div>
+	<div class="does">
+		<h3>Chunks sooner</h3>
+		<ul>
+			<li>New and saved chunks reach you sooner</li>
+			<li>New terrain is made with less repeated work, and the world is the same</li>
+		</ul>
+	</div>
+	<div class="does">
+		<h3>Less work for the game</h3>
+		<ul>
+			<li>Faster mob AI, collisions, redstone wire and explosions</li>
+			<li>Nearby XP orbs of equal value become one</li>
+			<li>Identical block shapes and models are kept only once, to use less memory</li>
+		</ul>
+	</div>
+</section>
+
+<section class="dark">
+	<h2>Measured</h2>
+	<div class="scroll">
+	<table>
+		<thead><tr><th scope="col">Test</th><th scope="col">Without Kestrel</th><th scope="col">With Kestrel</th></tr></thead>
+		<tbody>
+			<tr><th scope="row">New terrain, until the view is complete</th><td>14 to 20 s</td><td>about 8.5 s</td></tr>
+			<tr><th scope="row">Making Overworld terrain</th><td>2798 ms</td><td>2546 ms</td></tr>
+			<tr><th scope="row">Making Nether terrain</th><td>1434 ms</td><td>1266 ms</td></tr>
+			<tr><th scope="row">Mobs drawn, with 300 behind a wall</th><td>302</td><td>2</td></tr>
+		</tbody>
+	</table>
+	</div>
+	<p class="small">Measured on an Intel i5-10400F. Your numbers will differ.</p>
+</section>
+
+<section>
+	<h2>The same game</h2>
+	<p class="note">Automatic tests play the same scenes with Kestrel on and off and compare mobs, redstone, explosions and terrain. The results have to match.</p>
+	<p class="note">Three things are different on purpose, and you can turn each one off: XP orbs merge much more often, the FPS drop while the window is in the background, and F3 values refresh 20 times per second.</p>
+	<div class="orbs">
+		<figure><img src="orbs-vanilla.webp" width="1600" height="900" loading="lazy" alt="Dozens of XP orbs spread over a stone floor"><figcaption>200 XP rewards without Kestrel: 39 orbs</figcaption></figure>
+		<figure><img src="orbs-kestrel.webp" width="1600" height="900" loading="lazy" alt="A single XP orb on the same floor"><figcaption>The same rewards with Kestrel: 1 orb, same XP</figcaption></figure>
+	</div>
+</section>
+
+<section style="padding-top:0">
+	<h2>Which mods can it replace?</h2>
+	<div class="scroll">
+	<table>
+		<thead><tr><th scope="col">Mod</th><th scope="col">With Kestrel installed</th></tr></thead>
+		<tbody>
+			<tr><th scope="row">EntityCulling, Clumps, Dynamic FPS</th><td>Kestrel covers their main job. They have more options.</td></tr>
+			<tr><th scope="row">ImmediatelyFast, C2ME</th><td>Mostly covered</td></tr>
+			<tr><th scope="row">Lithium, FerriteCore, Alternate Current</th><td>Partly covered</td></tr>
+			<tr><th scope="row"><strong>Sodium, BadOptimizations, Ksyxis</strong></th><td><strong>Not covered. Keep them.</strong></td></tr>
+		</tbody>
+	</table>
+	</div>
+	<p>You can keep any of these installed. Where another mod already does the same job, Kestrel leaves that part to it.</p>
+</section>
+
+<section style="padding-top:0" class="split">
+	<div>
+		<h2>Install</h2>
+		<ol>
+			<li>Install <a href="https://fabricmc.net/use/installer/">Fabric</a> for Minecraft 26.4.1.</li>
+			<li><a href="https://github.com/Zw3yy/kestrel/releases/latest">Download Kestrel</a> and put the <code>.jar</code> file in your <code>mods</code> folder.</li>
+			<li>Add <a href="https://modrinth.com/mod/sodium">Sodium</a> for the most FPS.</li>
+		</ol>
+		<p>This is an early version. Back up worlds you care about, and <a href="https://github.com/Zw3yy/kestrel/issues">report anything</a> that behaves differently.</p>
+		<p>On a server, drawing features work from your own game. Chunk, terrain, mob, redstone and explosion features need Kestrel on the server.</p>
+	</div>
+	<div>
+		<h2>Settings</h2>
+		<p>Every feature has its own switch. For the settings page, add <a href="https://modrinth.com/mod/modmenu">Mod Menu</a> and <a href="https://modrinth.com/mod/cloth-config">Cloth Config</a>. Without them, edit <code>config/kestrel.properties</code>.</p>
+		<img style="margin-top:1.5rem" src="settings.webp" width="1600" height="900" loading="lazy" alt="Kestrel's settings page, a list of features with on and off buttons">
+	</div>
+</section>
+</main>
+
+<footer>
+	<span>Kestrel by ghxz, MIT license</span>
+	<a href="https://github.com/Zw3yy/kestrel">Source code</a>
+	<a href="https://github.com/Zw3yy/kestrel/issues">Report a problem</a>
+	<a href="https://github.com/Zw3yy/kestrel/blob/main/CHANGELOG.md">Changelog</a>
+</footer>
+<script>
+for (const box of document.querySelectorAll('.compare')) {
+	const slider = box.querySelector('input');
+	const move = () => box.style.setProperty('--at', slider.value + '%');
+	slider.addEventListener('input', move);
+	move();
+}
+</script>
+</body>
+</html>

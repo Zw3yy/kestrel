@@ -12,11 +12,11 @@ The head of an American kestrel: slate cap, rust crown, two dark stripes. It is 
 
 | File | Use |
 | --- | --- |
-| `icon-512.png` | Mod page |
+| `icon-512.png` | Wherever a large icon is needed |
 | `../src/main/resources/assets/kestrel/icon.png` | In the game, 128x128 |
 | `bird-transparent.png` | On other backgrounds, but not on dark blue or slate |
 | `wordmark-dark.png`, `wordmark-light.png` | The name, for light and dark backgrounds |
-| `banner.png` | README and mod page |
+| `banner.png` | README and link previews |
 
 Enlarge only by whole numbers and without smoothing, so that the pixels stay sharp. Keep the colors, and keep the bird facing right.
 
@@ -38,4 +38,4 @@ Short and plain. Say what a feature does and what it leaves alone. Give numbers 
 
 ## Changing it
 
-Edit `draw.py` and run `python branding/draw.py` (needs Pillow). It makes every picture again.
+Edit `draw.py` and run `python branding/draw.py` (needs Pillow). It makes every picture again. `gallery.py` makes the pictures for the website in `docs`.

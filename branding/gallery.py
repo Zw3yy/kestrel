@@ -1,27 +1,19 @@
-"""Puts labels on the pictures from: KESTREL_ONLY=gallery gradlew runClientGameTest -PwithSettingsPage"""
+"""Makes the website's pictures from: KESTREL_ONLY=gallery gradlew runClientGameTest -PwithSettingsPage"""
 from pathlib import Path
 
 from PIL import Image
 
-from draw import AMBER, COLORS, scaled, text
+from draw import AMBER, bird, scaled, text, COLORS
 
-HERE = Path(__file__).parent
-SHOTS = HERE.parent / 'build/run/clientGameTest/screenshots'
+ROOT = Path(__file__).parent.parent
+SHOTS = ROOT / 'build/run/clientGameTest/screenshots'
+DOCS = ROOT / 'docs'
 
-
-def shot(name):
-    return Image.open(next(SHOTS.glob(f'*_gallery-{name}.png'))).convert('RGB')
-
-
-def pair(file, *sides):
-    image = Image.new('RGB', (1920, 1080), AMBER)
-    for i, (name, label) in enumerate(sides):
-        image.paste(shot(name).crop((484, 0, 1436, 980)), (i * 968, 0))
-        words = scaled(text(label, COLORS['k']), 7)
-        image.paste(words, (i * 968 + (952 - words.width) // 2, 1006), words)
-    image.save(HERE / 'modrinth' / file, optimize=True)
-
-
-shot('settings').save(HERE / 'modrinth/settings.png', optimize=True)
-pair('xp-orbs.png', ('orbs-vanilla', 'VANILLA'), ('orbs-kestrel', 'KESTREL'))
-pair('hidden-mobs.png', ('wall', 'IN FRONT'), ('behind', 'BEHIND IT'))
+for shot, file in (('wall', 'wall'), ('behind', 'behind-the-wall'), ('orbs-vanilla', 'orbs-vanilla'),
+                   ('orbs-kestrel', 'orbs-kestrel'), ('settings', 'settings')):
+    image = Image.open(next(SHOTS.glob(f'*_gallery-{shot}.png'))).convert('RGB')
+    image.resize((1600, 900), Image.Resampling.LANCZOS).save(DOCS / f'{file}.webp', quality=82, method=6)
+scaled(bird(AMBER).convert('RGB'), 2).save(DOCS / 'icon.png', optimize=True)
+bird().save(DOCS / 'bird.png', optimize=True)
+text('KESTREL', COLORS['k']).save(DOCS / 'wordmark.png', optimize=True)
+Image.open(ROOT / 'branding/banner.png').save(DOCS / 'banner.png', optimize=True)
