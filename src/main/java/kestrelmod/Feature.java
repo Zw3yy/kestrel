@@ -11,6 +11,7 @@ public enum Feature {
 	REDUCE_MEMORY("reduceMemory", true, c -> c.reduceMemory, (c, on) -> c.reduceMemory = on, "ferritecore"),
 	FAST_TERRAIN("fastTerrain", true, c -> c.fastTerrain, (c, on) -> c.fastTerrain = on, "c2me"),
 	FAST_CHUNK_LOADING("fastChunkLoading", true, c -> c.fastChunkLoading, (c, on) -> c.fastChunkLoading = on, "c2me"),
+	FAST_WORLD_START("fastWorldStart", true, c -> c.fastWorldStart, (c, on) -> c.fastWorldStart = on, "ksyxis"),
 	FAST_MOB_AI("fastMobAi", true, c -> c.fastMobAi, (c, on) -> c.fastMobAi = on, "lithium"),
 	FAST_COLLISIONS("fastCollisions", true, c -> c.fastCollisions, (c, on) -> c.fastCollisions = on, "lithium"),
 	FAST_REDSTONE("fastRedstone", true, c -> c.fastRedstone, (c, on) -> c.fastRedstone = on, "lithium", "alternate-current"),

@@ -16,6 +16,8 @@
 	"kestrel.settings.fastTerrain.tooltip": "Makes new terrain with less repeated work. The world is the same.",
 	"kestrel.settings.fastChunkLoading": "Faster Chunk Loading",
 	"kestrel.settings.fastChunkLoading.tooltip": "New and saved chunks reach you sooner.",
+	"kestrel.settings.fastWorldStart": "Faster World Start",
+	"kestrel.settings.fastWorldStart.tooltip": "New worlds open sooner, without waiting for a save right after loading.",
 	"kestrel.settings.fastMobAi": "Faster Mob AI",
 	"kestrel.settings.fastMobAi.tooltip": "Mobs make the same decisions with less repeated work.",
 	"kestrel.settings.fastCollisions": "Faster Collisions",

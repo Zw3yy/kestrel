@@ -33,12 +33,17 @@
 		"kestrel.ai.mixins.json",
 		"kestrel.terrain.mixins.json",
 		"kestrel.chunk.mixins.json",
+		"kestrel.start.mixins.json",
 		{
 			"config": "kestrel.client.mixins.json",
 			"environment": "client"
 		},
 		{
 			"config": "kestrel.client.memory.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "kestrel.client.start.mixins.json",
 			"environment": "client"
 		}
 	],

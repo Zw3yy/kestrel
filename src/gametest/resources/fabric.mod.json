@@ -8,6 +8,9 @@
 		"kestrel-test.mixins.json"
 	],
 	"entrypoints": {
+		"client": [
+			"kestrelmod.test.start.StartTest"
+		],
 		"fabric-gametest": [
 			"kestrelmod.test.logic.CollisionFuzz",
 			"kestrelmod.test.logic.RedstoneFuzz",

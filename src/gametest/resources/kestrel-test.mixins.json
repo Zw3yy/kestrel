@@ -13,8 +13,12 @@
 		"WorldGenRegionCheckMixin"
 	],
 	"client": [
+		"ClientPacketListenerMixin",
 		"GuiRendererTimerMixin",
-		"GuiTimerMixin"
+		"GuiTimerMixin",
+		"LevelLoadTrackerMixin",
+		"MinecraftStartMixin",
+		"WaitingForPlayerChunkMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

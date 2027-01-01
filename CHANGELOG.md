@@ -2,6 +2,12 @@
 
 Versions are numbered `major.minor.patch`: patch for fixes, minor for new features.
 
+## Next version
+
+### Added
+
+- New worlds open sooner. The game no longer waits for a save right after loading, the chunks around the spawn point start earlier, and the loading screen closes when the world is ready. In our test with Sodium it took 2.0 seconds instead of 2.7 on an SSD, and 2.3 instead of 3.6 on a hard disk. Saved worlds open about as fast as before. This is left to Ksyxis if it is installed.
+
 ## 0.2.0 - 2027-01-01
 
 For Minecraft 26.4.1.

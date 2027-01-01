@@ -29,6 +29,8 @@ public final class KestrelConfig {
 	public volatile boolean fastTerrain = true;
 	/** Terrain does not have to wait for slow searches in saved regions. */
 	public volatile boolean fastChunkLoading = true;
+	/** New worlds open sooner: no waiting for a save right after loading, and the first chunks start earlier. */
+	public volatile boolean fastWorldStart = true;
 	/** FPS cap while the window is visible but not focused. 0 turns it off. */
 	public volatile int unfocusedFps = 30;
 

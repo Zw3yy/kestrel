@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "kestrelmod.mixin.start",
+	"plugin": "kestrelmod.start.StartMixinPlugin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"MinecraftServerMixin",
+		"PrepareSpawnTaskPreparingMixin",
+		"PrepareSpawnTaskReadyMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

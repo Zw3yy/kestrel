@@ -48,6 +48,15 @@ loom.runs {
 		vmArg '-XX:+UnlockDiagnosticVMOptions'
 		vmArg '-XX:+DebugNonSafepoints'
 	}
+	// How long it takes to create and open worlds: KESTREL_START=5 gradlew runStartTest
+	register('startTest') {
+		client()
+		source = sourceSets.gametest
+		runDir 'build/run/startTest'
+		vmArg '-Xmx3G'
+		// Disks matter here: -PstartDir=C:/some/folder
+		if (project.hasProperty('startDir')) programArgs '--gameDir', project.property('startDir')
+	}
 	// After terrainTest, which needs more memory and copies the settings from before.
 	named('gameTest') {
 		vmArg '-Xmx1200M'

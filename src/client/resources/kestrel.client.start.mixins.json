@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "kestrelmod.client.mixin.start",
+	"plugin": "kestrelmod.start.StartMixinPlugin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"IntegratedServerMixin",
+		"MinecraftMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
