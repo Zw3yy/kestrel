@@ -2,7 +2,7 @@
 
 Versions are numbered `major.minor.patch`: patch for fixes, minor for new features.
 
-## 0.2.0 - 2026-12-31
+## 0.2.0 - 2027-01-01
 
 For Minecraft 26.4.1.
 
