@@ -13,6 +13,9 @@
 	"entrypoints": {
 		"main": [
 			"kestrelmod.Kestrel"
+		],
+		"modmenu": [
+			"kestrelmod.client.settings.ModMenuEntry"
 		]
 	},
 	"accessWidener": "kestrel.accesswidener",
@@ -40,6 +43,8 @@
 		"java": ">=25"
 	},
 	"suggests": {
-		"sodium": "*"
+		"sodium": "*",
+		"modmenu": "*",
+		"cloth-config": "*"
 	}
 }

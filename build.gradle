@@ -77,6 +77,16 @@ dependencies {
 		localRuntime "maven.modrinth:sodium:${project.sodium_version}"
 	}
 
+	// Both are optional for players. The settings page needs Cloth Config, and Mod Menu can open it.
+	clientCompileOnly "maven.modrinth:cloth-config:${project.cloth_config_version}"
+	clientCompileOnly "maven.modrinth:modmenu:${project.modmenu_version}"
+	gametestCompileOnly "maven.modrinth:cloth-config:${project.cloth_config_version}"
+	gametestCompileOnly "maven.modrinth:modmenu:${project.modmenu_version}"
+	if (project.hasProperty('withSettingsPage')) {
+		localRuntime "maven.modrinth:cloth-config:${project.cloth_config_version}"
+		localRuntime "maven.modrinth:modmenu:${project.modmenu_version}"
+	}
+
 	// Checks that Kestrel steps aside for mods that already do the same job.
 	if (project.hasProperty('withOverlappingMods')) {
 		localRuntime 'maven.modrinth:ferrite-core:d5ddUdiB'

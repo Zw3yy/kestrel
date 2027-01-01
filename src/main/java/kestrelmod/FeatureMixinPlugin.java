@@ -2,7 +2,6 @@ package kestrelmod;
 
 import java.util.List;
 import java.util.Set;
-import net.fabricmc.loader.api.FabricLoader;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -12,11 +11,9 @@ public abstract class FeatureMixinPlugin implements IMixinConfigPlugin {
 	private final String name;
 	private final boolean enabled;
 
-	protected FeatureMixinPlugin(String name, boolean wanted, String... otherMods) {
+	protected FeatureMixinPlugin(String name, Feature feature) {
 		this.name = name;
-		boolean enabled = wanted;
-		for (String mod : otherMods) enabled &= !FabricLoader.getInstance().isModLoaded(mod);
-		this.enabled = enabled;
+		this.enabled = feature.isOn(Kestrel.CONFIG);
 	}
 
 	@Override

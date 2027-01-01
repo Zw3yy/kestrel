@@ -1,10 +1,10 @@
 package kestrelmod.terrain;
 
+import kestrelmod.Feature;
 import kestrelmod.FeatureMixinPlugin;
-import kestrelmod.Kestrel;
 
 public final class TerrainMixinPlugin extends FeatureMixinPlugin {
 	public TerrainMixinPlugin() {
-		super("Fast terrain", Kestrel.CONFIG.fastTerrain, "c2me");
+		super("Fast terrain", Feature.FAST_TERRAIN);
 	}
 }

@@ -14,11 +14,15 @@ One performance mod for Minecraft 26.4.1 (Fabric) instead of many. Works alone, 
 - Chunks reach the player sooner: new terrain no longer waits while saved regions are searched one chunk at a time, and more than 4 chunks can be on their way at once (left to C2ME if it is installed)
 - Uses less memory for block shapes, entity models and loaded chunks
 
-Settings are in `config/kestrel.properties`. Restart the game to apply changes.
+## Settings
+
+With [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config) installed, open Mods, choose Kestrel and press the settings button. Both are optional. The page asks for a restart where one is needed, and shows which features are left to another installed mod.
+
+The same settings are in `config/kestrel.properties`. Restart the game after editing the file.
 
 ## Building
 
-`./gradlew build` creates the mod in `build/libs`. `./gradlew runClientGameTest` runs the in-game tests, add `-PwithSodium` to include Sodium.
+`./gradlew build` creates the mod in `build/libs`. `./gradlew runClientGameTest` runs the in-game tests, add `-PwithSodium` to include Sodium, or `-PwithSettingsPage` to test the settings page (`KESTREL_ONLY=settings` tests nothing else).
 
 `./gradlew runGameTest runGameTestFullMemory` checks that game logic is unchanged, without opening a window. It plays eleven scenes (redstone, climbing wires and torches, hoppers, mobs, a village by day and at bedtime, a crowd, boats and odd blocks, TNT and fluids, all kinds of explosions, plants) several times from the same start and compares every entity, block and container on every tick. The `[LOGIC]` fingerprints of both launches must match. To look into a difference, set `KESTREL_SCENE` to one scene and `KESTREL_FULL_DATA=1`, then compare the files in `build/run/*/logic`. More tests compare random collisions, redstone, explosions, paths and searches for beds and workstations with Kestrel on and off. `KESTREL_BENCH=logic` compares speed instead, and `KESTREL_BENCH=logic-profile` shows where the time goes.
 

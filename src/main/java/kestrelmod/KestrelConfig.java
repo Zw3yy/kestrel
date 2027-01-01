@@ -7,7 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
-/** Settings from config/kestrel.properties, read once at startup. */
+/** Settings from config/kestrel.properties. */
 public final class KestrelConfig {
 	/** Skip drawing mobs, items and block entities that are fully behind solid blocks. */
 	public volatile boolean occlusionCulling = true;
@@ -45,37 +45,49 @@ public final class KestrelConfig {
 			}
 		}
 
-		config.occlusionCulling = readBoolean(properties, "occlusionCulling", config.occlusionCulling);
-		config.mergeXpOrbs = readBoolean(properties, "mergeXpOrbs", config.mergeXpOrbs);
-		config.fastHud = readBoolean(properties, "fastHud", config.fastHud);
-		config.reduceMemory = readBoolean(properties, "reduceMemory", config.reduceMemory);
-		config.fastCollisions = readBoolean(properties, "fastCollisions", config.fastCollisions);
-		config.fastRedstone = readBoolean(properties, "fastRedstone", config.fastRedstone);
-		config.fastExplosions = readBoolean(properties, "fastExplosions", config.fastExplosions);
-		config.fastMobAi = readBoolean(properties, "fastMobAi", config.fastMobAi);
-		config.fastTerrain = readBoolean(properties, "fastTerrain", config.fastTerrain);
-		config.fastChunkLoading = readBoolean(properties, "fastChunkLoading", config.fastChunkLoading);
+		boolean complete = properties.containsKey("unfocusedFps");
+		for (Feature feature : Feature.values()) {
+			feature.set(config, readBoolean(properties, feature.key, feature.isOn(config)));
+			complete &= properties.containsKey(feature.key);
+		}
 		config.unfocusedFps = readFps(properties, "unfocusedFps", config.unfocusedFps);
 
-		if (!Files.exists(file)) config.save(file);
-
-		// For testing: -Dkestrel.reduceMemory=false
-		if ("false".equals(System.getProperty("kestrel.reduceMemory"))) config.reduceMemory = false;
+		// Also after an update, so that new settings can be found in the file.
+		if (!complete) config.save(file);
 		return config;
 	}
 
-	private void save(Path file) {
+	/** What is really used: these settings, without the features that another installed mod takes care of. */
+	KestrelConfig active() {
+		KestrelConfig active = new KestrelConfig();
+		for (Feature feature : Feature.values()) {
+			String other = feature.isOn(this) ? feature.leftTo() : null;
+			if (other != null) Kestrel.LOGGER.info("Leaving {} to {}", feature.key, other);
+			feature.set(active, feature.isOn(this) && other == null);
+		}
+		active.unfocusedFps = unfocusedFpsLeftTo() == null ? unfocusedFps : 0;
+
+		// For testing: -Dkestrel.reduceMemory=false
+		if ("false".equals(System.getProperty("kestrel.reduceMemory"))) active.reduceMemory = false;
+		return active;
+	}
+
+	/** The name of an installed mod that limits the FPS instead, or null. */
+	public static String unfocusedFpsLeftTo() {
+		return Feature.firstInstalled("dynamic_fps");
+	}
+
+	/** Changes what can be changed while the game runs. The rest waits for a restart. */
+	void applyTo(KestrelConfig active) {
+		for (Feature feature : Feature.values()) {
+			if (!feature.needsRestart) feature.set(active, feature.isOn(this) && feature.leftTo() == null);
+		}
+		if (unfocusedFpsLeftTo() == null) active.unfocusedFps = unfocusedFps;
+	}
+
+	void save(Path file) {
 		Properties properties = new Properties();
-		properties.setProperty("occlusionCulling", Boolean.toString(occlusionCulling));
-		properties.setProperty("mergeXpOrbs", Boolean.toString(mergeXpOrbs));
-		properties.setProperty("fastHud", Boolean.toString(fastHud));
-		properties.setProperty("reduceMemory", Boolean.toString(reduceMemory));
-		properties.setProperty("fastCollisions", Boolean.toString(fastCollisions));
-		properties.setProperty("fastRedstone", Boolean.toString(fastRedstone));
-		properties.setProperty("fastExplosions", Boolean.toString(fastExplosions));
-		properties.setProperty("fastMobAi", Boolean.toString(fastMobAi));
-		properties.setProperty("fastTerrain", Boolean.toString(fastTerrain));
-		properties.setProperty("fastChunkLoading", Boolean.toString(fastChunkLoading));
+		for (Feature feature : Feature.values()) properties.setProperty(feature.key, Boolean.toString(feature.isOn(this)));
 		properties.setProperty("unfocusedFps", Integer.toString(unfocusedFps));
 
 		try {

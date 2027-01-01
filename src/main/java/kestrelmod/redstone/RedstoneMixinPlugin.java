@@ -1,10 +1,10 @@
 package kestrelmod.redstone;
 
+import kestrelmod.Feature;
 import kestrelmod.FeatureMixinPlugin;
-import kestrelmod.Kestrel;
 
 public final class RedstoneMixinPlugin extends FeatureMixinPlugin {
 	public RedstoneMixinPlugin() {
-		super("Fast redstone", Kestrel.CONFIG.fastRedstone, "lithium", "alternate-current");
+		super("Fast redstone", Feature.FAST_REDSTONE);
 	}
 }
