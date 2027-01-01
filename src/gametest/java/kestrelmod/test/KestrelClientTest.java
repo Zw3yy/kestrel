@@ -23,6 +23,10 @@ public class KestrelClientTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		if ("gallery".equals(System.getenv("KESTREL_ONLY"))) {
+			Gallery.run(context);
+			return;
+		}
 		if (FabricLoader.getInstance().isModLoaded("cloth-config") && FabricLoader.getInstance().isModLoaded("modmenu")) SettingsPageTest.run(context);
 		if ("settings".equals(System.getenv("KESTREL_ONLY"))) return;
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
