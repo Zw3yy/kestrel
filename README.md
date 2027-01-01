@@ -1,5 +1,7 @@
 # Kestrel
 
+![Kestrel: one performance mod instead of many](branding/banner.png)
+
 One performance mod for Minecraft 26.4.1 (Fabric) instead of many. Works alone, best alongside Sodium.
 
 - Skips drawing mobs, items and block entities hidden behind solid blocks

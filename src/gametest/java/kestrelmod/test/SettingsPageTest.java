@@ -28,6 +28,9 @@ final class SettingsPageTest {
 		String before = read(file);
 		List<Boolean> active = states(Kestrel.CONFIG), chosen = states(Kestrel.SETTINGS);
 		try {
+			context.setScreen(() -> ModMenuApi.createModsScreen(null));
+			context.waitTicks(20);
+			context.takeScreenshot("mods");
 			open(context);
 			context.takeScreenshot("settings");
 			context.getInput().setCursorPos(context.computeOnClient(mc -> mc.getWindow().getScreenWidth()) * 0.2, context.computeOnClient(mc -> mc.getWindow().getScreenHeight()) * 0.45);
