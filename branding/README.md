@@ -30,7 +30,7 @@ Enlarge only by whole numbers and without smoothing, so that the pixels stay sha
 | Slate | `#4F7190` | Cap, secondary color |
 | Rust | `#C4552D` | Accent |
 
-Use ink on amber or cream, and cream on ink. Rust and slate are for shapes, not small text.
+Use ink on amber or cream, and cream or amber on ink. The website is dark, with the bird on an amber panel. Rust and slate are for shapes, not small text.
 
 ## Words
 

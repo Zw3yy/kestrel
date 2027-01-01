@@ -8,18 +8,19 @@
 <meta property="og:title" content="Kestrel">
 <meta property="og:description" content="One performance mod instead of many, for Minecraft with Fabric.">
 <meta property="og:image" content="https://zw3yy.github.io/kestrel/banner.png">
-<meta name="theme-color" content="#E8A33D">
+<meta name="theme-color" content="#1B1E28">
 <link rel="icon" href="icon.png">
 <style>
 :root {
-	--amber: #E8A33D; --ink: #1B1E28; --cream: #F6EAD2; --sand: #DDC6A0; --slate: #38536E; --rust: #9A3D22;
+	color-scheme: dark;
+	--amber: #E8A33D; --ink: #1B1E28; --cream: #F6EAD2; --night: #12141B; --raised: #242B38; --slate: #7397B3; --bird: 576px;
 	--side: max(1.25rem, calc((100vw - 68rem) / 2));
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--cream); color: var(--ink); font: 1.125rem/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+body { margin: 0; background: var(--ink); color: var(--cream); font: 1.125rem/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
 img { display: block; max-width: 100%; height: auto; }
-a { color: var(--rust); text-underline-offset: .2em; }
+a { color: var(--amber); text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--slate); outline-offset: 3px; }
 h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
@@ -29,17 +30,17 @@ p { margin: 0; max-width: 62ch; }
 section { padding: clamp(3rem, 8vw, 6rem) var(--side); }
 .pixel { image-rendering: pixelated; }
 
-.hero { background: var(--amber); padding: 0 var(--side) 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3.5rem; align-items: end; min-height: min(44rem, 92vh); }
-.hero .bird { width: 576px; height: 576px; max-width: none; }
+.hero { background: linear-gradient(to right, var(--amber) var(--bird), transparent 0); padding: 0 var(--side) 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3.5rem; align-items: end; min-height: min(44rem, 92vh); }
+.hero .bird { width: var(--bird); height: var(--bird); max-width: none; }
 .hero .words { align-self: center; padding: 3rem 0; }
 .wordmark { width: 410px; height: 70px; }
 .hero h1 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 750; letter-spacing: -.015em; margin: 1.75rem 0 .75rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin: 2rem 0 1.25rem; }
-.button { background: var(--ink); color: var(--cream); font-weight: 700; text-decoration: none; padding: .85rem 1.6rem;
+.button { background: var(--amber); color: var(--ink); font-weight: 700; text-decoration: none; padding: .85rem 1.6rem;
 	clip-path: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)); }
-.button:hover { background: var(--slate); }
-.button:focus-visible { outline: none; background: var(--slate); text-decoration: underline; }
-.hero a:not(.button) { color: var(--ink); font-weight: 600; }
+.button:hover { background: var(--cream); }
+.button:focus-visible { outline: none; background: var(--cream); text-decoration: underline; }
+.hero a:not(.button) { color: var(--cream); font-weight: 600; }
 .small { font-size: 1rem; }
 
 .look { display: grid; gap: 1.25rem; }
@@ -51,19 +52,18 @@ section { padding: clamp(3rem, 8vw, 6rem) var(--side); }
 .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 .compare:has(input:focus-visible) { outline: 3px solid var(--slate); outline-offset: 3px; }
 
-.does { border-top: 2px solid var(--ink); padding: 2rem 0; display: grid; grid-template-columns: 16rem 1fr; gap: 1rem 3rem; }
+.does { border-top: 2px solid #465064; padding: 2rem 0; display: grid; grid-template-columns: 16rem 1fr; gap: 1rem 3rem; }
 .does:first-of-type { margin-top: 2.5rem; }
 .does ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; max-width: 62ch; }
 
-.dark { background: var(--ink); color: var(--cream); }
-.dark a { color: var(--amber); }
+.measured { background: var(--raised); }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; margin: 2rem 0 1rem; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: .9rem 1.5rem .9rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent); vertical-align: top; }
 thead th { font-size: 1rem; font-weight: 600; }
 tbody th { font-weight: 500; }
-.dark td { white-space: nowrap; }
-.dark td:last-child { color: var(--amber); font-weight: 700; }
+.measured td { white-space: nowrap; }
+.measured td:last-child { color: var(--amber); font-weight: 700; }
 
 .orbs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
 figure { margin: 0; }
@@ -73,15 +73,15 @@ ol { padding-left: 1.4rem; margin: 1.5rem 0 0; display: grid; gap: .8rem; max-wi
 ol li::marker { font-weight: 800; }
 .split p { margin-top: 1.5rem; }
 .note { margin-top: 1.25rem; }
-footer { background: var(--amber); padding: 2.5rem var(--side); display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
-footer a { color: var(--ink); font-weight: 600; }
+footer { background: var(--night); padding: 2.5rem var(--side); display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
+footer a { color: var(--cream); font-weight: 600; }
 footer span { margin-right: auto; }
 
-@media (max-width: 70rem) { .hero .bird { width: 416px; height: 416px; } .hero { gap: 2.5rem; min-height: 0; } .wordmark { width: 328px; height: 56px; } }
+@media (max-width: 70rem) { :root { --bird: 416px; } .hero { gap: 2.5rem; min-height: 0; } .wordmark { width: 328px; height: 56px; } }
 @media (max-width: 52rem) {
-	.hero { grid-template-columns: 1fr; padding: 0; gap: 0; }
+	:root { --bird: 288px; }
+	.hero { grid-template-columns: 1fr; padding: 0; gap: 0; background: linear-gradient(to top, var(--amber) var(--bird), transparent 0); }
 	.hero .words { order: -1; padding: 2.5rem 1.25rem 1.5rem; }
-	.hero .bird { width: 288px; height: 288px; }
 	.wordmark { width: 287px; height: 49px; }
 	.does, .split { grid-template-columns: 1fr; }
 	th, td { padding-right: 1rem; }
@@ -144,7 +144,7 @@ footer span { margin-right: auto; }
 	</div>
 </section>
 
-<section class="dark">
+<section class="measured">
 	<h2>Measured</h2>
 	<div class="scroll">
 	<table>

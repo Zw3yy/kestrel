@@ -15,5 +15,5 @@ for shot, file in (('wall', 'wall'), ('behind', 'behind-the-wall'), ('orbs-vanil
     image.resize((1600, 900), Image.Resampling.LANCZOS).save(DOCS / f'{file}.webp', quality=82, method=6)
 scaled(bird(AMBER).convert('RGB'), 2).save(DOCS / 'icon.png', optimize=True)
 bird().save(DOCS / 'bird.png', optimize=True)
-text('KESTREL', COLORS['k']).save(DOCS / 'wordmark.png', optimize=True)
+text('KESTREL', COLORS['w']).save(DOCS / 'wordmark.png', optimize=True)
 Image.open(ROOT / 'branding/banner.png').save(DOCS / 'banner.png', optimize=True)
