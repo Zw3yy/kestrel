@@ -41,6 +41,8 @@ What changed in each version is in the [changelog](CHANGELOG.md).
 
 `KESTREL_START=5 ./gradlew runStartTest` creates and opens worlds in the normal game with the faster world start on and off, and measures every step. Add `-PstartDir=C:/some/folder` to test another disk, and `KESTREL_START_PROFILE=1` to see where the time goes.
 
+`./gradlew runJoinServer` and `./gradlew runJoinClient`, started together, check joining a real server. `-PserverWithout` and `-PgameWithout` leave Kestrel out on one side. What the server needs is described in `build.gradle`.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).

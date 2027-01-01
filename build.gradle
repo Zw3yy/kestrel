@@ -57,6 +57,23 @@ loom.runs {
 		// Disks matter here: -PstartDir=C:/some/folder
 		if (project.hasProperty('startDir')) programArgs '--gameDir', project.property('startDir')
 	}
+	// A real server and a game that joins it. Leave Kestrel out on one side with -PserverWithout or -PgameWithout.
+	// The server needs build/run/joinServer with an accepted eula.txt and server-port=25599, online-mode=false.
+	register('joinServer') {
+		server()
+		source = sourceSets.gametest
+		runDir 'build/run/joinServer'
+		vmArgs '-Xmx1500M', '-Dkestrel.joinCheck=true'
+		if (project.hasProperty('serverWithout')) vmArg '-Dfabric.debug.disableModIds=kestrel'
+		if (project.hasProperty('joinWorld')) programArgs '--world', project.property('joinWorld')
+	}
+	register('joinClient') {
+		client()
+		source = sourceSets.gametest
+		runDir 'build/run/joinClient'
+		vmArgs '-Xmx2G', '-Dkestrel.joinCheck=true'
+		if (project.hasProperty('gameWithout')) vmArg '-Dfabric.debug.disableModIds=kestrel'
+	}
 	// After terrainTest, which needs more memory and copies the settings from before.
 	named('gameTest') {
 		vmArg '-Xmx1200M'

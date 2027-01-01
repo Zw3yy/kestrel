@@ -9,7 +9,11 @@
 	],
 	"entrypoints": {
 		"client": [
-			"kestrelmod.test.start.StartTest"
+			"kestrelmod.test.start.StartTest",
+			"kestrelmod.test.join.JoinClient"
+		],
+		"server": [
+			"kestrelmod.test.join.JoinServer"
 		],
 		"fabric-gametest": [
 			"kestrelmod.test.logic.CollisionFuzz",

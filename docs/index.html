@@ -96,7 +96,7 @@ footer span { margin-right: auto; }
 	<div class="words">
 		<img class="wordmark pixel" src="wordmark.png" width="410" height="70" alt="Kestrel">
 		<h1>One performance mod instead of many</h1>
-		<p>Kestrel makes Minecraft draw less, repeat less work and load chunks sooner. It runs on its own, and works best alongside Sodium.</p>
+		<p>Kestrel makes Minecraft draw less, repeat less work and load worlds sooner. It runs on its own, and works best alongside Sodium.</p>
 		<div class="actions">
 			<a class="button" href="https://github.com/Zw3yy/kestrel/releases/latest">Download Kestrel</a>
 			<a href="https://github.com/Zw3yy/kestrel">Source code</a>
@@ -131,6 +131,7 @@ footer span { margin-right: auto; }
 		<h3>Chunks sooner</h3>
 		<ul>
 			<li>New and saved chunks reach you sooner</li>
+			<li>New worlds open sooner</li>
 			<li>New terrain is made with less repeated work, and the world is the same</li>
 		</ul>
 	</div>
@@ -150,6 +151,7 @@ footer span { margin-right: auto; }
 	<table>
 		<thead><tr><th scope="col">Test</th><th scope="col">Without Kestrel</th><th scope="col">With Kestrel</th></tr></thead>
 		<tbody>
+			<tr><th scope="row">Opening a new world, with Sodium on an SSD</th><td>2.7 s</td><td>2.0 s</td></tr>
 			<tr><th scope="row">New terrain, until the view is complete</th><td>14 to 20 s</td><td>about 8.5 s</td></tr>
 			<tr><th scope="row">Making Overworld terrain</th><td>2798 ms</td><td>2546 ms</td></tr>
 			<tr><th scope="row">Making Nether terrain</th><td>1434 ms</td><td>1266 ms</td></tr>
@@ -177,9 +179,9 @@ footer span { margin-right: auto; }
 		<thead><tr><th scope="col">Mod</th><th scope="col">With Kestrel installed</th></tr></thead>
 		<tbody>
 			<tr><th scope="row">EntityCulling, Clumps, Dynamic FPS</th><td>Kestrel covers their main job. They have more options.</td></tr>
-			<tr><th scope="row">ImmediatelyFast, C2ME</th><td>Mostly covered</td></tr>
+			<tr><th scope="row">ImmediatelyFast, C2ME, Ksyxis</th><td>Mostly covered</td></tr>
 			<tr><th scope="row">Lithium, FerriteCore, Alternate Current</th><td>Partly covered</td></tr>
-			<tr><th scope="row"><strong>Sodium, BadOptimizations, Ksyxis</strong></th><td><strong>Not covered. Keep them.</strong></td></tr>
+			<tr><th scope="row"><strong>Sodium, BadOptimizations</strong></th><td><strong>Not covered. Keep them.</strong></td></tr>
 		</tbody>
 	</table>
 	</div>
