@@ -22,6 +22,8 @@ With [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://mod
 
 The same settings are in `config/kestrel.properties`. Restart the game after editing the file.
 
+What changed in each version is in the [changelog](CHANGELOG.md).
+
 ## Building
 
 `./gradlew build` creates the mod in `build/libs`. `./gradlew runClientGameTest` runs the in-game tests, add `-PwithSodium` to include Sodium, or `-PwithSettingsPage` to test the settings page (`KESTREL_ONLY=settings` tests nothing else).
