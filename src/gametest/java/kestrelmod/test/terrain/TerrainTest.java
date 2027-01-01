@@ -27,11 +27,25 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
 public final class TerrainTest {
 	private static final int SIZE = 20;
 
-	@GameTest(maxTicks = 2000)
+	@GameTest(maxTicks = 6000)
 	public void terrain(GameTestHelper helper) throws IOException {
 		String mode = System.getenv("KESTREL_TERRAIN");
 		if (mode == null) {
 			helper.succeed();
+			return;
+		}
+		if (mode.equals("fly")) {
+			FlightTest flight = new FlightTest(helper.getLevel().getServer());
+			helper.onEachTick(() -> {
+				boolean done = false;
+				try {
+					done = flight.tick();
+				} catch (Throwable e) {
+					Kestrel.LOGGER.error("[TERRAIN] failed", e);
+					stop(mode, false);
+				}
+				if (done) stop(mode, true);
+			});
 			return;
 		}
 		boolean passed = false;
@@ -55,6 +69,10 @@ public final class TerrainTest {
 		} catch (Throwable e) {
 			Kestrel.LOGGER.error("[TERRAIN] failed", e);
 		}
+		stop(mode, passed);
+	}
+
+	private static void stop(String mode, boolean passed) {
 		// Without saving, because nobody needs these thousands of chunks again.
 		Kestrel.LOGGER.info("[TERRAIN] {} {}", mode, passed ? "finished" : "FAILED");
 		org.apache.logging.log4j.LogManager.shutdown();

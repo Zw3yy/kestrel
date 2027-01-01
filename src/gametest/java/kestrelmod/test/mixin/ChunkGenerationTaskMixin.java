@@ -13,9 +13,11 @@ abstract class ChunkGenerationTaskMixin {
 	@WrapMethod(method = "runUntilWait")
 	private CompletableFuture<?> timed(Operation<CompletableFuture<?>> original) {
 		long start = System.nanoTime();
+		TerrainStats.RUNNING.put(Thread.currentThread(), start);
 		try {
 			return original.call();
 		} finally {
+			TerrainStats.RUNNING.remove(Thread.currentThread());
 			TerrainStats.SINGLE_THREAD_NANOS.add(System.nanoTime() - start);
 		}
 	}

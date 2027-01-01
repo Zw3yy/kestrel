@@ -8,6 +8,8 @@
 		"HolderReferenceMixin",
 		"RandomSupportMixin",
 		"UnseededShuffleMixin",
+		"SerializableChunkDataMixin",
+		"ThrottlingMixin",
 		"WorldGenRegionCheckMixin"
 	],
 	"client": [

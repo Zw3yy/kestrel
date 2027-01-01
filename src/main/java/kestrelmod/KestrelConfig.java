@@ -27,6 +27,8 @@ public final class KestrelConfig {
 	public volatile boolean fastMobAi = true;
 	/** Less repeated work while new terrain is made. The terrain is the same. */
 	public volatile boolean fastTerrain = true;
+	/** Terrain does not have to wait for slow searches in saved regions. */
+	public volatile boolean fastChunkLoading = true;
 	/** FPS cap while the window is visible but not focused. 0 turns it off. */
 	public volatile int unfocusedFps = 30;
 
@@ -52,6 +54,7 @@ public final class KestrelConfig {
 		config.fastExplosions = readBoolean(properties, "fastExplosions", config.fastExplosions);
 		config.fastMobAi = readBoolean(properties, "fastMobAi", config.fastMobAi);
 		config.fastTerrain = readBoolean(properties, "fastTerrain", config.fastTerrain);
+		config.fastChunkLoading = readBoolean(properties, "fastChunkLoading", config.fastChunkLoading);
 		config.unfocusedFps = readFps(properties, "unfocusedFps", config.unfocusedFps);
 
 		if (!Files.exists(file)) config.save(file);
@@ -72,6 +75,7 @@ public final class KestrelConfig {
 		properties.setProperty("fastExplosions", Boolean.toString(fastExplosions));
 		properties.setProperty("fastMobAi", Boolean.toString(fastMobAi));
 		properties.setProperty("fastTerrain", Boolean.toString(fastTerrain));
+		properties.setProperty("fastChunkLoading", Boolean.toString(fastChunkLoading));
 		properties.setProperty("unfocusedFps", Integer.toString(unfocusedFps));
 
 		try {

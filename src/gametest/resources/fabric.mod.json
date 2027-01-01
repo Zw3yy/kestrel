@@ -12,6 +12,7 @@
 			"kestrelmod.test.logic.CollisionFuzz",
 			"kestrelmod.test.logic.RedstoneFuzz",
 			"kestrelmod.test.logic.ExplosionFuzz",
+			"kestrelmod.test.logic.RegionScanTest",
 			"kestrelmod.test.logic.MobAiFuzz",
 			"kestrelmod.test.logic.Parity",
 			"kestrelmod.test.terrain.TerrainTest"

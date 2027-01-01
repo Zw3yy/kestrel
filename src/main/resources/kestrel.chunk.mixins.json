@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "kestrelmod.mixin.chunk",
+	"plugin": "kestrelmod.chunk.ChunkMixinPlugin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"ChunkMapMixin",
+		"IOWorkerMixin",
+		"RegionFileStorageAccessor",
+		"SimpleRegionStorageAccessor",
+		"ThrottlingChunkTaskDispatcherMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
