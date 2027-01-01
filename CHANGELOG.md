@@ -2,7 +2,7 @@
 
 Versions are numbered `major.minor.patch`: patch for fixes, minor for new features.
 
-## Next version
+## 0.3.0 - not released yet
 
 ### Added
 
